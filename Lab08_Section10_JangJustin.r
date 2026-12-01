@@ -1,6 +1,6 @@
 # Lab 8
 # justin.jang@yale.edu
-# justinj4ng
+# @justinj4ng
 
 rm(list=ls())
 graphics.off()
@@ -56,4 +56,7 @@ cat(cols, "variables after subsetting")
 nhanes = nhanes[, c("ridageyr", "wtmec2yr", grep("bmx", names(nhanes), value = TRUE)), drop = FALSE]
 cols = ncol(nhanes)
 
+
+
+nhanes = read.csv("NHANES_DemoBMX.csv")
 
