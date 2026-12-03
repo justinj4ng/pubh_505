@@ -10,11 +10,10 @@ library("MASS")
 library("epitools")
 
 setwd("~/pubh_505")
-nhanes = read.csv("NHANES_DemoBMX.csv")
+nhanes_raw = read.csv("NHANES_DemoBMX.csv")
 
 
 # 1. load, subset, drop >80% missing columns, keep complete cases
-nhanes_raw = read.csv("NHANES_DemoBMX.csv")
 names(nhanes_raw) = tolower(names(nhanes_raw))
 
 # keep age, race-ethnicity, gender, and every BMX variable
