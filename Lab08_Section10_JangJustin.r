@@ -5,7 +5,6 @@
 rm(list=ls())
 graphics.off()
 
-
 library("MASS")
 library("epitools")
 
@@ -30,7 +29,9 @@ nhanes = nhanes[complete.cases(nhanes), ]
 
 cat("Observations (participants):", nrow(nhanes), "\n")
 cat("Variables (columns):", ncol(nhanes), "\n")
-# result: 6872 observations, 10 variables
+### OUTPUT:
+# Observations (participants): 6872 
+# Variables (columns): 10 
 # (bmxrecum and bmxhead dropped: 88.4% and 97.5% missing)
 
 
@@ -43,7 +44,10 @@ fit_gender = lm(bmxwt ~ riagendr, data = nhanes)
 slope_gender = round(coef(fit_gender)["riagendr"], 3)
 
 cat("Slope for gender:", slope_gender, "kg (female minus male)\n")
-# result: -8.348 kg (females weigh 8.348 kg less than males on average)
+
+### OUTPUT:
+# Slope for gender: -8.348 kg (female minus male)
+# (females weigh 8.348 kg less than males on average)
 
 
 # 3. logistic regression: categorical weight ~ gender
@@ -58,7 +62,9 @@ logodds_gender = round(coef(fit_logit)["riagendr"], 3)
 
 cat("Log-odds coefficient for gender:", logodds_gender,
     "(change in log-odds of being heavy (>75 kg), female vs male)\n")
-# result: -0.801 (log-odds of being heavy, female vs male)
+
+### OUTPUT:
+# Log-odds coefficient for gender: -0.801 (change in log-odds of being heavy (>75 kg), female vs male)
 
 
 
@@ -69,9 +75,9 @@ or_logit = round(exp(coef(fit_logit)["riagendr"]), 3)
 cat("Odds ratio (logistic):", or_logit, "\n")
 cat("Interpretation: the odds of being heavy (>75 kg) rather than light",
     "(<=75 kg) for females are", or_logit, "times the odds for males.\n")
-# result: OR = 0.449 (females vs males, heavy vs light)
 
-
+### OUTPUT:
+# Interpretation: the odds of being heavy (>75 kg) rather than light (<=75 kg) for females are 0.449 times the odds for males.
 
 # 5. odds ratio from a 2x2 table via epitools
 
@@ -87,7 +93,9 @@ or_epi_est = round(or_epi$measure["female", "estimate"], 3)
 cat("Odds ratio (epitools, Wald):", or_epi_est, "\n")
 cat("Interpretation: the odds of being heavy (>75 kg) rather than light",
     "(<=75 kg) for females are", or_epi_est, "times the odds for males.\n")
-# result: OR = 0.449 (equals item 4)
+
+### OUTPUT:
+# Interpretation: the odds of being heavy (>75 kg) rather than light (<=75 kg) for females are 0.449 times the odds for males.
 
 
 
@@ -107,17 +115,23 @@ slope_ht_fac = round(coef(fit_multi_fac)["bmxht"], 3)
 
 cat("Height slope, ridreth1 as integer:", slope_ht_int, "kg per cm\n")
 cat("Height slope, ridreth1 as factor:", slope_ht_fac, "kg per cm\n")
-# result: integer = 1.092 kg/cm; factor = 1.071 kg/cm
+
+### OUTPUT:
+# Height slope, ridreth1 as integer: 1.092 kg per cm
+# Height slope, ridreth1 as factor: 1.071 kg per cm
 
 
 
 # 7. full model using dot notation
-
+nhanes$ridreth1 = factor(nhanes$ridreth1)
 fit_full = lm(bmxwt ~ ., data = nhanes)
 slope_ht_full = round(coef(fit_full)["bmxht"], 3)
 
-cat("Height slope, full model:", slope_ht_full, "kg per cm\n")
-# result: 0.705 kg per cm
+cat("A increase in 1cm of height is associated with", slope_ht_full, "kg predicted weight, holding all predictors constant.\n")
+
+### OUTPUT:
+# A increase in 1cm of height is associated with 0.712 kg predicted weight, holding all predictors constant.
+
 
 
 # 8. stepAIC optimization
