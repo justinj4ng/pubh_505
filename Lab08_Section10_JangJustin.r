@@ -153,4 +153,11 @@ slope_ht_forced = round(coef(fit_step_forced)["bmxht"], 3)
 cat("Variables kept (arm length forced in):\n")
 print(names(coef(fit_step_forced)))
 cat("Height slope, forced-in model:", slope_ht_forced, "kg per cm\n")
-# result: 0.704 kg per cm
+
+
+### OUTPUT:
+# Variables kept (arm length forced in):
+# [1] "(Intercept)" "ridageyr"    "ridreth12"   "ridreth13"   "ridreth14"   "ridreth15"   "riagendr"   
+# [8] "bmxht"       "bmxbmi"      "bmxarml"     "bmxwaist"   
+
+# Height slope, forced-in model: 0.712 kg per cm
