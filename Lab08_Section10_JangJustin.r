@@ -127,10 +127,10 @@ nhanes$ridreth1 = factor(nhanes$ridreth1)
 fit_full = lm(bmxwt ~ ., data = nhanes)
 slope_ht_full = round(coef(fit_full)["bmxht"], 3)
 
-cat("A increase in 1cm of height is associated with", slope_ht_full, "kg predicted weight, holding all predictors constant.\n")
+cat("An increase in 1cm of height is associated with", slope_ht_full, "kg predicted weight, holding all predictors constant.\n")
 
 ### OUTPUT:
-# A increase in 1cm of height is associated with 0.712 kg predicted weight, holding all predictors constant.
+# An increase in 1cm of height is associated with 0.712 kg predicted weight, holding all predictors constant.
 
 
 
